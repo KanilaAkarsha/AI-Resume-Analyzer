@@ -350,7 +350,7 @@ export const usePuterStore = create<PuterStore>((set, get) => {
           ],
         },
       ],
-      { model: "claude-sonnet-3-7-sonnet" },
+      { model: "anthropic/claude-sonnet-4-6" },
     ) as Promise<AIResponse | undefined>;
   };
 
