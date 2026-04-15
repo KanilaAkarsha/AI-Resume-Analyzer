@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+    <pre id="output">Loading models...</pre>
+    <script>
+        async function listModels() {
+            try {
+                // Assuming puter.ai.listModels() exists based on the documentation from web_search
+                const models = await puter.ai.listModels();
+                document.getElementById('output').textContent = JSON.stringify(models, null, 2);
+                console.log(models);
+            } catch (error) {
+                document.getElementById('output').textContent = 'Error: ' + error.message;
+            }
+        }
+        // Wait for puter to be available
+        const interval = setInterval(() => {
+            if (window.puter) {
+                clearInterval(interval);
+                listModels();
+            }
+        }, 100);
+    </script>
+</body>
+</html>
